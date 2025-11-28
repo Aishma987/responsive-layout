@@ -1,0 +1,200 @@
+/* ---------------------------------------------------
+   GLOBAL STYLING
+--------------------------------------------------- */
+:root {
+  --primary: #054c85;
+  --primary-light: #1e6ca8;
+  --accent: #f2d7d7;
+  --bg: #fafbfc;
+  --text: #1e1e1e;
+  --radius: 14px;
+  --shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  padding-bottom: 40px;
+}
+
+/* Fluid images */
+.fluid-img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-top: 15px;
+}
+
+/* ---------------------------------------------------
+   NAVIGATION BAR
+--------------------------------------------------- */
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--primary);
+  padding: 14px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 1px;
+}
+
+/* Desktop navigation menu */
+.menu {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+
+.menu a {
+  color: #ffecec;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.25s ease;
+}
+
+.menu a:hover {
+  color: #ffffff;
+  opacity: 0.8;
+}
+
+/* Hamburger button */
+.toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 32px;
+  color: white;
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------
+   SECTION STYLING
+--------------------------------------------------- */
+section {
+  padding: 40px 7%;
+}
+
+h1, h2 {
+  margin-bottom: 12px;
+  font-weight: 800;
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+h2 {
+  font-size: 1.7rem;
+  margin-top: 30px;
+}
+
+/* ---------------------------------------------------
+   LAYOUT CARDS (3 columns)
+--------------------------------------------------- */
+.layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+  margin-top: 20px;
+}
+
+.item {
+  background: var(--accent);
+  padding: 22px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 22px rgba(0,0,0,0.15);
+}
+
+/* Why section box */
+.adaptive-box {
+  background: #cde8ff;
+  padding: 25px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Facts list */
+.facts {
+  margin-top: 15px;
+  padding-left: 20px;
+  line-height: 1.9;
+  font-size: 1.05rem;
+}
+
+/* ---------------------------------------------------
+   MOBILE NAVIGATION
+--------------------------------------------------- */
+@media (max-width: 768px) {
+
+  .toggle {
+    display: block;
+  }
+
+  .menu {
+    position: absolute;
+    top: 65px;
+    right: 0;
+    width: 100%;
+    background: var(--primary-light);
+    flex-direction: column;
+    padding: 18px 24px;
+    border-bottom-left-radius: var(--radius);
+    border-bottom-right-radius: var(--radius);
+
+    /* Start hidden */
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+
+    /* Smooth slide animation */
+    transition: max-height 0.4s ease, opacity 0.3s ease;
+  }
+
+  .menu.open {
+    max-height: 300px;
+    opacity: 1;
+  }
+
+  .menu a {
+    padding: 10px 0;
+    font-size: 1.1rem;
+  }
+
+  /* Better mobile text sizes */
+  h1 {
+    font-size: 1.7rem;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  p, li {
+    font-size: 1.05rem;
+  }
+
+}
